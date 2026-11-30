@@ -84,7 +84,7 @@ whatever is there.
 | [root](manifest.json) | No network | Tools, a resource and a prompt; `instructions` and an icon for the catalog |
 | [api-key](examples/api-key) | REST API with a key | `auth` with a `header` scheme; the host adds the key to every request to the allowlisted origin |
 | [oauth2](examples/oauth2) | REST API with OAuth 2.0 | Sign-in with the authorization code grant (shaped like Gmail); the host stores and refreshes tokens |
-| [workflow](examples/workflow) | Workflow | Steps that call other connectors' tools, with a fallback, and no code of their own |
+| [workflow](examples/workflow) | Workflow | Steps that call other connectors' tools (the host makes the calls), with a retry and a fallback; no network of its own |
 | [files](examples/files) | Files on the host | `permissions.fs`: a directory of its own, mounted as `/data`, used through `std::fs` |
 | [machine-tools](examples/machine-tools) | Machine tools | `permissions.commands`: `ffmpeg` as a command line and the `obscura` browser as an MCP server, through `mesher_sdk::machine` |
 | [skills](examples/skills) | Agent Skills | `"skills": true` and `mesher_sdk::skills!`: a `SKILL.md` and its references served with the tools |
