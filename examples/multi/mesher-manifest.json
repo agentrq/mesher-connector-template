@@ -1,0 +1,16 @@
+{
+  "$schema": "https://mesher.sh/schemas/mesher-manifest/v1.json",
+  "manifestVersion": 1,
+  "connectors": [
+    { "manifest": "examples/api-key/manifest.json" },
+    { "manifest": "examples/oauth2/manifest.json" }
+  ],
+  "bundles": [
+    {
+      "name": "starters",
+      "title": "Starter pair",
+      "description": "The API key and OAuth 2.0 examples, installed together",
+      "connectors": ["example-api-key", "example-oauth2"]
+    }
+  ]
+}

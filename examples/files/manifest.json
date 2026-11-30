@@ -1,0 +1,47 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "example-files",
+  "title": "Files example (notes)",
+  "version": "0.1.0",
+  "description": "Keeps notes as files in its own directory on the host. Makes no network calls.",
+  "instructions": "Save a note with save, read it back with read, and see every note with list. Notes are plain text, named with letters, digits, '.', '-' and '_'.",
+  "permissions": { "fs": { "access": "readwrite" } },
+  "tools": [
+    {
+      "name": "save",
+      "title": "Save a note",
+      "description": "Write a note, replacing one with the same name",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$", "description": "The note's name, such as groceries.txt" },
+          "text": { "type": "string", "description": "What the note says" }
+        },
+        "required": ["name", "text"],
+        "additionalProperties": false
+      },
+      "annotations": { "idempotentHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "read",
+      "title": "Read a note",
+      "description": "Read a note by its name",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "name": { "type": "string", "description": "The note's name" } },
+        "required": ["name"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "list",
+      "title": "List notes",
+      "description": "List the names of every note, sorted",
+      "inputSchema": { "type": "object", "additionalProperties": false },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    }
+  ]
+}

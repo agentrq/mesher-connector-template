@@ -1,0 +1,46 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "example-machine-tools",
+  "title": "Machine tools example (media)",
+  "version": "0.1.0",
+  "description": "Runs tools of the host's machine in its own directory: ffmpeg as a command line, the obscura browser as an MCP server.",
+  "instructions": "Use convert to change a media file in the connector's directory to another format with ffmpeg, and openPage to load a web page in the host's headless browser.",
+  "permissions": {
+    "fs": { "access": "readwrite" },
+    "commands": [
+      { "name": "ffmpeg", "kind": "cli" },
+      { "name": "obscura", "kind": "mcp" }
+    ]
+  },
+  "tools": [
+    {
+      "name": "convert",
+      "title": "Convert a media file",
+      "description": "Convert a file under /data to another format with ffmpeg; the result is written next to it",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": { "type": "string", "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$", "description": "The file's name under /data, such as clip.mp4" },
+          "format": { "enum": ["mp3", "mp4", "webm", "gif", "wav"], "description": "The format to convert to" }
+        },
+        "required": ["file", "format"],
+        "additionalProperties": false
+      },
+      "annotations": { "openWorldHint": false }
+    },
+    {
+      "name": "openPage",
+      "title": "Open a web page",
+      "description": "Load a page in the host's headless browser and return what the browser says about it",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "url": { "type": "string", "format": "uri", "description": "An https URL" } },
+        "required": ["url"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    }
+  ]
+}

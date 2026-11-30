@@ -1,0 +1,41 @@
+name: Release
+
+# Push a tag that matches manifest.json's version (v0.1.0 for "0.1.0") to
+# publish the connector at the repository root: the release carries
+# <manifest name>.wasm, the one asset installs take from the latest release.
+# examples/ are never released.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - name: Test on the host
+        run: cargo test --locked
+      - name: Build the component
+        run: cargo build --locked --release --target wasm32-wasip2
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          asset=$(scripts/release-asset.sh "$GITHUB_REF_NAME")
+          gh release create "$GITHUB_REF_NAME" "$asset" --title "$GITHUB_REF_NAME" --generate-notes
+      - name: Check the catalog topic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          topics=$(gh repo view "$GITHUB_REPOSITORY" --json repositoryTopics --jq '[.repositoryTopics[]?.name] | join(" ")')
+          case " $topics " in
+            *" meshersh-connector "*) ;;
+            *) echo "::warning::Released, but Discover lists this repository only with the meshersh-connector topic: gh repo edit --add-topic meshersh-connector" ;;
+          esac
