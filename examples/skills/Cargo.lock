@@ -369,7 +369,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "mesher-manifest"
 version = "0.1.0"
-source = "git+https://github.com/agentrq/mesher-sdks#792a884340076e1d5343c1e6375fd425ad1953fc"
+source = "git+https://github.com/agentrq/mesher-sdks#9b1c171ec98a8dc40f37d078e43ec04ebe294112"
 dependencies = [
  "semver",
  "serde",
@@ -381,7 +381,7 @@ dependencies = [
 [[package]]
 name = "mesher-sdk"
 version = "0.1.0"
-source = "git+https://github.com/agentrq/mesher-sdks#792a884340076e1d5343c1e6375fd425ad1953fc"
+source = "git+https://github.com/agentrq/mesher-sdks#9b1c171ec98a8dc40f37d078e43ec04ebe294112"
 dependencies = [
  "mesher-sdk-macros",
  "serde",
@@ -393,7 +393,7 @@ dependencies = [
 [[package]]
 name = "mesher-sdk-macros"
 version = "0.1.0"
-source = "git+https://github.com/agentrq/mesher-sdks#792a884340076e1d5343c1e6375fd425ad1953fc"
+source = "git+https://github.com/agentrq/mesher-sdks#9b1c171ec98a8dc40f37d078e43ec04ebe294112"
 dependencies = [
  "mesher-manifest",
  "serde-saphyr",
