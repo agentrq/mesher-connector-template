@@ -1,0 +1,22 @@
+[package]
+name = "example-oauth2"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"] # cdylib for the component, rlib for host tests
+
+[dependencies]
+mesher-sdk = { git = "https://github.com/agentrq/mesher-sdks" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+
+# A crate of its own: examples/ are separate crates, not workspace members.
+[workspace]

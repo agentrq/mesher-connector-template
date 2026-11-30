@@ -1,0 +1,42 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "example-workflow",
+  "title": "Workflow starter",
+  "version": "0.1.0",
+  "description": "A starting point for a workflow: it asks the time connector what time it is, greets with the answer, and falls back to a plain message if that fails.",
+  "workflow": {
+    "start": "fetch",
+    "input": {
+      "type": "object",
+      "properties": {
+        "timeZone": {
+          "type": "string",
+          "description": "The IANA time zone to ask for; UTC if none is given"
+        }
+      },
+      "additionalProperties": false
+    },
+    "steps": [
+      {
+        "name": "fetch",
+        "title": "Ask for the time",
+        "description": "Calls time.now for the time zone of the run's input",
+        "ok": ["greet"],
+        "err": ["fallback"],
+        "retries": 1
+      },
+      {
+        "name": "greet",
+        "title": "Greet",
+        "description": "Ends the run with a greeting that has the time in it"
+      },
+      {
+        "name": "fallback",
+        "title": "Fall back",
+        "description": "Ends the run with a plain greeting when the time could not be had"
+      }
+    ]
+  }
+}

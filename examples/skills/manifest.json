@@ -1,0 +1,25 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "example-skills",
+  "title": "Skills example",
+  "version": "0.1.0",
+  "description": "A connector that ships an Agent Skill with its tool: the skill tells the model when and how to use it.",
+  "instructions": "Read the greeting-style skill before greeting someone, then call greet with their name.",
+  "skills": true,
+  "tools": [
+    {
+      "name": "greet",
+      "title": "Greet",
+      "description": "Greet someone by name",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "name": { "type": "string", "description": "Who to greet" } },
+        "required": ["name"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "idempotentHint": true, "openWorldHint": false }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: CI
+
+# Every job runs locally with the same command: scripts/ci.sh <job>.
+# rustup reads rust-toolchain.toml: the toolchain, clippy, rustfmt and the
+# wasm32-wasip2 target.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  fmt:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - run: scripts/ci.sh fmt
+
+  # clippy on the host and wasm32-wasip2, the host tests, and the component
+  # build (which checks manifest.json).
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: scripts/ci.sh clippy test build

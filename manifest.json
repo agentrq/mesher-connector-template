@@ -1,0 +1,66 @@
+{
+  "$schema": "https://mesher.sh/schemas/manifest/v1.json",
+  "manifestVersion": 1,
+  "mcpVersion": "2026-07-28",
+  "name": "my-connector",
+  "title": "Minimal starter",
+  "version": "0.1.0",
+  "description": "A starting point: one tool, one resource and one prompt, with no network.",
+  "instructions": "Call greet with a person's name to get a greeting. Read my-connector://readme for what this connector does. Replace this text with how your tools fit together.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGY0NmU1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkgN1YzTTE1IDdWM002IDdoMTJ2NGE2IDYgMCAwIDEtMTIgMHpNMTIgMTd2NCIvPjwvc3ZnPg==",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "greet",
+      "title": "Greet",
+      "description": "Greet someone by name",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Who to greet"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "my-connector://readme",
+      "name": "readme",
+      "title": "About this connector",
+      "mimeType": "text/plain"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "welcome",
+      "title": "Welcome",
+      "description": "Ask the assistant to welcome someone",
+      "arguments": [
+        {
+          "name": "name",
+          "description": "Who to welcome",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
